@@ -1,11 +1,290 @@
 *,
-*::before *::after {
+*::before,
+*::after {
   margin: 0;
   padding: 0;
 }
 
 body {
-  word-break: keep-all;
-  margin: 0;
-  background-color: rgb(244, 219, 239);
+  min-width: 375px;
+  background-color: #0b0b0b;
+  color: white;
+}
+
+.section {
+  min-height: 100vh;
+  background-image: url("../images/background image.png");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+}
+:root {
+  --caption-size: clamp(10px, calc(5.23px + 1.27vw), 20px);
+  --subtitle-size: calc(var(--caption-size) * 1.4);
+  --title-size: clamp(36px, 10vw, 144px);
+}
+
+h1 {
+  font-family: "Judson", serif;
+  font-size: var(--title-size);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.81;
+  color: #ff177c;
+}
+
+h1 span {
+  font-weight: 700;
+}
+
+.subtitle {
+  font-family: "Inter", sans-serif;
+  font-size: var(--subtitle-size);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.32;
+  color: #ff9eb5;
+}
+
+.box p {
+  font-family: "Inter", sans-serif;
+  font-size: var(--caption-size);
+  font-weight: 500;
+  color: #c0beb5;
+}
+
+.box span {
+  color: #ff177c;
+  margin-inline-end: 8px;
+}
+
+@media (min-width: 1024px) {
+  .section {
+    padding: 48px;
+  }
+
+  .subtitle {
+    margin-block-start: 16px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(24, minmax(0, 1fr));
+    grid-template-rows: 17.8vw 17.8vw auto;
+    column-gap: 16px;
+    margin-block-start: 80px;
+  }
+
+  .box {
+    align-self: start;
+    min-width: 0;
+  }
+
+  .box img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .box p {
+    margin-block-start: 8px;
+  }
+
+  .namsan {
+    grid-column: 1 / 10;
+    grid-row: 1 / 4;
+    width: 95%;
+  }
+
+  .namsan img {
+    aspect-ratio: 524 / 791;
+    object-position: 70% center;
+  }
+
+  .gyeongbokgung {
+    grid-column: 14 / 20;
+    grid-row: 1;
+  }
+
+  .gyeongbokgung img {
+    aspect-ratio: 354 / 216;
+  }
+
+  .building63 {
+    grid-column: 10 / 16;
+    grid-row: 2;
+    width: 94%;
+  }
+
+  .building63 img {
+    aspect-ratio: 339 / 217;
+  }
+
+  .ddp {
+    grid-column: 20 / 25;
+    grid-row: 2;
+  }
+
+  .ddp img {
+    aspect-ratio: 316 / 214;
+  }
+
+  .jongmyo {
+    grid-column: 17 / 23;
+    grid-row: 3;
+    width: 90%;
+  }
+
+  .jongmyo img {
+    aspect-ratio: 327 / 211;
+  }
+}
+/* 태블릿 미디어쿼리 */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .section {
+    padding: 24px 24px 48px;
+  }
+
+  .subtitle {
+    margin-block-start: 12px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 12px;
+    margin-block-start: 137px;
+  }
+
+  .box {
+    align-self: start;
+    min-width: 0;
+  }
+
+  .box img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .box p {
+    margin-block-start: 7px;
+  }
+
+  .namsan {
+    grid-column: 3 / 9;
+    grid-row: 1 / 3;
+  }
+
+  .namsan img {
+    aspect-ratio: 537 / 456;
+  }
+
+  .gyeongbokgung {
+    grid-column: 1 / 3;
+    grid-row: 1;
+  }
+
+  .gyeongbokgung img {
+    aspect-ratio: 171 / 209;
+  }
+
+  .building63 {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .building63 img {
+    aspect-ratio: 171 / 209;
+  }
+
+  .ddp {
+    grid-column: 1 / 5;
+    grid-row: 3;
+    margin-block-start: 107px;
+  }
+
+  .ddp img {
+    aspect-ratio: 354 / 209;
+  }
+
+  .jongmyo {
+    grid-column: 5 / 9;
+    grid-row: 3;
+    margin-block-start: 107px;
+  }
+
+  .jongmyo img {
+    aspect-ratio: 354 / 209;
+  }
+}
+
+/* 모바일 레이아웃 */
+
+@media (max-width: 599px) {
+  .section {
+    min-width: 375px;
+    min-height: 896px;
+    padding: 16px 16px 48px;
+  }
+
+  .subtitle {
+    margin-block-start: 9px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 8px;
+    row-gap: 12px;
+    margin-block-start: 73px;
+  }
+
+  .box {
+    align-self: start;
+    min-width: 0;
+  }
+
+  .box img {
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .box p {
+    margin-block-start: 7px;
+  }
+
+  .namsan {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+
+  .namsan img {
+    aspect-ratio: 343 / 229;
+  }
+
+  .gyeongbokgung {
+    grid-column: 1 / 3;
+    grid-row: 2;
+  }
+
+  .building63 {
+    grid-column: 3 / 5;
+    grid-row: 2;
+  }
+
+  .ddp {
+    grid-column: 1 / 3;
+    grid-row: 3;
+  }
+
+  .jongmyo {
+    grid-column: 3 / 5;
+    grid-row: 3;
+  }
+
+  .gyeongbokgung img,
+  .building63 img,
+  .ddp img,
+  .jongmyo img {
+    aspect-ratio: 168 / 163;
+  }
 }
